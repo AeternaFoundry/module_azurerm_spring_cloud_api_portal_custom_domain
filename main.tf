@@ -4,5 +4,15 @@ resource "azurerm_spring_cloud_api_portal_custom_domain" "spring_cloud_api_porta
   name                       = each.value.name
   spring_cloud_api_portal_id = each.value.spring_cloud_api_portal_id
   thumbprint                 = each.value.thumbprint
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
